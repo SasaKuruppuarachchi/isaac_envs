@@ -1,0 +1,77 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = """Sim-ready wrapper for the dead_wood forest (dead_wood/), built by AgiSIM scripts/build_dead_wood.py.
+    Frame: the spawn column (17.5, -1.5) of the dead_wood scene frame (metres, Z up) is moved to the origin
+    and its ground (z = 1.697) to z = 0; open sky above, nearest trunk 3.6 m.
+    Mesh-only variant of dead_wood.usda (DEAD_WOOD_MESH): no Gaussian splat, so the RTX lidar sees exactly the
+    hard + soft meshes (the delivery's lidar model) and cameras see the meshes in their delivery colours
+    (hideForCamera overridden off). Physics uses only the hard meshes. Works with motion BVH on."""
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "dead_wood"
+    {
+        double3 xformOp:translate = (-17.5, 1.5, -1.6965)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+
+        # HARD: triangle colliders, lidar-visible (ground, trunks, dead wood, rocks; invisible CatchFloor).
+        def Xform "hard" (
+            prepend references = @./dead_wood/dead_wood_hard.usdc@
+        )
+        {
+            over "ground"
+            {
+                bool primvars:hideForCamera = 0 (
+                    interpolation = "constant"
+                )
+            }
+
+            over "objects"
+            {
+                over "trunks"
+                {
+                    bool primvars:hideForCamera = 0 (
+                        interpolation = "constant"
+                    )
+                }
+
+                over "dead_wood"
+                {
+                    bool primvars:hideForCamera = 0 (
+                        interpolation = "constant"
+                    )
+                }
+
+                over "rocks"
+                {
+                    bool primvars:hideForCamera = 0 (
+                        interpolation = "constant"
+                    )
+                }
+            }
+        }
+
+        # SOFT: vegetation discs, lidar-visible, no collision.
+        def Xform "soft" (
+            prepend references = @./dead_wood/dead_wood_soft.usdc@
+        )
+        {
+            over "vegetation"
+            {
+                bool primvars:hideForCamera = 0 (
+                    interpolation = "constant"
+                )
+            }
+        }
+    }
+
+    def DomeLight "DomeLight"
+    {
+        float inputs:intensity = 1000
+    }
+}

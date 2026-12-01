@@ -1,0 +1,91 @@
+{
+ "splat": {
+  "source": "dead_wood_15M.ply",
+  "density": "6M",
+  "subset_match": {
+   "n": 6000000,
+   "unique": 5996903,
+   "within_quantisation": 1.0,
+   "colour_err_p99": 0.0052125729953542786,
+   "opacity_err_p99": 0.001941068527695683,
+   "dist_p50": 0.00033471416196046214,
+   "dist_p99": 0.004138349283120409
+  },
+  "gaussians": 5996903,
+  "parts": 1,
+  "files": [
+   {
+    "path": "dead_wood_splat_6M.usdz",
+    "gaussians": 5996903,
+    "bytes": 1415271058,
+    "extent": [
+     [
+      -60.60709762573242,
+      -60.369266510009766,
+      -129.0761260986328
+     ],
+     [
+      59.21099853515625,
+      59.598411560058594,
+      441.5135192871094
+     ]
+    ]
+   }
+  ]
+ },
+ "hard": {
+  "ground": {
+   "vertices": 127804,
+   "triangles": 254180,
+   "z_min": -6.105231285095215
+  },
+  "trunks": {
+   "vertices": 26836,
+   "triangles": 53376
+  },
+  "dead_wood": {
+   "vertices": 4441,
+   "triangles": 9016
+  },
+  "rocks": {
+   "vertices": 3080,
+   "triangles": 5868
+  },
+  "catch_floor_z": -16.105231285095215
+ },
+ "soft": {
+  "vertices": 9081868,
+  "triangles": 4540934,
+  "stored_as": "quads",
+  "discs": 2270467
+ },
+ "spawn": {
+  "xy": [
+   17.5,
+   -1.5
+  ],
+  "ground_z": 1.696524937947591,
+  "ground_relief_1m": 0.30663609504699707,
+  "nearest_object_m": 3.5931771311661835,
+  "nearest_trunk_m": 3.5931771311661835
+ },
+ "source_sha256": {
+  "mesh_hard/hard_ground.ply": "5d0a79c09bf764a528849f2692ca561a594ea4464444e2b4ec3c61a61d245ead",
+  "mesh_hard/hard_objects.ply": "c3fed74bd762ef70c711c0ea614212da2a3bbd5e1fe5f66295cb8e3929b19864",
+  "mesh_soft/soft_lidar.ply": "51b5469b9945e86729324e7e9b1d8b5b8df1fd745c00a3ad0ae7ddfc232401d5",
+  "splat/dead_wood_15M.ply": "a4542e6fda6b02897333c3d80b629bde08ebacad7458048f23fdab173e6d4b4e",
+  "splat/dead_wood_3M_compressed.ply": "f42af6583e20e2468443f456804487e1b1b852836e86d8cea13990f8a92fd2d0",
+  "splat/dead_wood_6M_compressed.ply": "5a5f91da22d9a17d77d1df571eacff6465a900a01f91fff584e51a446c00498a"
+ },
+ "built": {
+  "dead_wood_hard.usdc": {
+   "bytes": 3943762
+  },
+  "dead_wood_soft.usdc": {
+   "bytes": 136240407
+  },
+  "dead_wood_splat_6M.usdz": {
+   "bytes": 1415271058
+  }
+ }
+}

@@ -1,0 +1,60 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = """Sim-ready wrapper for the dead_wood forest (dead_wood/), built by AgiSIM scripts/build_dead_wood.py.
+    Frame: the spawn column (17.5, -1.5) of the dead_wood scene frame (metres, Z up) is moved to the origin
+    and its ground (z = 1.697) to z = 0; open sky above, nearest trunk 3.6 m.
+    Sensor split: cameras see the Gaussian splat (6M, 5,996,903 Gaussians); the meshes carry
+    primvars:hideForCamera (cameras do not render them, the RTX lidar does). The RTX lidar ALSO returns hits on
+    the Gaussians (Isaac Sim 6.0.1 has no lidar-only visibility switch for ParticleField prims); for the
+    delivery's mesh-only lidar use dead_wood_mesh.usda (DEAD_WOOD_MESH). Physics uses only the hard meshes.
+    The dome light's shadow link excludes the meshes: hidden meshes would otherwise shadow the Gaussians
+    (splat ~5x darker, mesh-shaped dark patches). Rendering needs motion BVH disabled
+    ("Gaussians do not support motion BVH")."""
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "dead_wood"
+    {
+        double3 xformOp:translate = (-17.5, 1.5, -1.6965)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        # Gaussian splat (ParticleField3DGaussianSplat, radiance baked in).
+        def Xform "splat"
+        {
+            def Xform "part0" (
+                prepend payload = @./dead_wood/dead_wood_splat_6M.usdz@
+            )
+            {
+            }
+        }
+
+        # HARD: triangle colliders, lidar-visible (ground, trunks, dead wood, rocks; invisible CatchFloor).
+        def Xform "hard" (
+            prepend references = @./dead_wood/dead_wood_hard.usdc@
+        )
+        {
+
+        }
+
+        # SOFT: vegetation discs, lidar-visible, no collision.
+        def Xform "soft" (
+            prepend references = @./dead_wood/dead_wood_soft.usdc@
+        )
+        {
+
+        }
+    }
+
+    def DomeLight "DomeLight" (
+        prepend apiSchemas = ["ShadowAPI"]
+    )
+    {
+        float inputs:intensity = 1000
+        bool collection:shadowLink:includeRoot = 1
+        rel collection:shadowLink:excludes = [</World/dead_wood/hard>, </World/dead_wood/soft>]
+    }
+}
