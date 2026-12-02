@@ -1,0 +1,41 @@
+#usda 1.0
+(
+    defaultPrim = "dead_tree_trunk"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "dead_tree_trunk" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["log"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/dead_tree_trunk/dead_tree_trunk_2k.usdc@</dead_tree_trunk>
+    )
+    {
+        double3 xformOp:translate = (0.013593018054962158, -0.03203912079334259, 0.02773353084921837)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "_materials"
+        {
+            over "dead_tree_trunk"
+            {
+                token outputs:mtlx:surface.connect = None
+            }
+        }
+
+        over "dead_tree_trunk"
+        {
+            over "dead_tree" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "convexHull"
+            }
+        }
+    }
+}
+

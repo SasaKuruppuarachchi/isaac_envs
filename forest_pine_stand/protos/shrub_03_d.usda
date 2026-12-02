@@ -1,0 +1,114 @@
+#usda 1.0
+(
+    defaultPrim = "shrub_03_d"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "shrub_03_d" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["shrub"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/shrub_03/shrub_03_2k.usdc@</shrub_03>
+    )
+    {
+        double3 xformOp:translate = (-1.236989350989461, 0.009550761431455612, 0.0009536516736261547)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "shrub_03_c_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "shrub_03_a_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "shrub_03_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "shrub_03"
+            {
+                token outputs:mtlx:surface.connect = None
+                token outputs:surface.connect = </shrub_03_d/geo/_materials/shrub_03/ps_surface.outputs:surface>
+
+                def Shader "ps_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "ps_surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor.connect = </shrub_03_d/geo/_materials/shrub_03/ps_diff.outputs:rgb>
+                    normal3f inputs:normal.connect = </shrub_03_d/geo/_materials/shrub_03/ps_nor.outputs:rgb>
+                    float inputs:opacity.connect = </shrub_03_d/geo/_materials/shrub_03/ps_alpha.outputs:r>
+                    float inputs:opacityThreshold = 0.5
+                    float inputs:roughness.connect = </shrub_03_d/geo/_materials/shrub_03/ps_rough.outputs:r>
+                    token outputs:surface
+                }
+
+                def Shader "ps_diff"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textures/shrub_03_diff_green.png@
+                    token inputs:sourceColorSpace = "sRGB"
+                    float2 inputs:st.connect = </shrub_03_d/geo/_materials/shrub_03/ps_st.outputs:result>
+                    token inputs:wrapS = "repeat"
+                    token inputs:wrapT = "repeat"
+                    float3 outputs:rgb
+                }
+
+                def Shader "ps_rough"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../../polyhaven_cc0/shrub_03/textures/shrub_03_rough_2k.exr@
+                    token inputs:sourceColorSpace = "raw"
+                    float2 inputs:st.connect = </shrub_03_d/geo/_materials/shrub_03/ps_st.outputs:result>
+                    token inputs:wrapS = "repeat"
+                    token inputs:wrapT = "repeat"
+                    float outputs:r
+                }
+
+                def Shader "ps_nor"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    float4 inputs:bias = (-1, -1, -1, 0)
+                    asset inputs:file = @../../polyhaven_cc0/shrub_03/textures/shrub_03_nor_gl_2k.exr@
+                    float4 inputs:scale = (2, 2, 2, 1)
+                    token inputs:sourceColorSpace = "raw"
+                    float2 inputs:st.connect = </shrub_03_d/geo/_materials/shrub_03/ps_st.outputs:result>
+                    token inputs:wrapS = "repeat"
+                    token inputs:wrapT = "repeat"
+                    float3 outputs:rgb
+                }
+
+                def Shader "ps_alpha"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../../polyhaven_cc0/shrub_03/textures/shrub_03_alpha_2k.png@
+                    token inputs:sourceColorSpace = "raw"
+                    float2 inputs:st.connect = </shrub_03_d/geo/_materials/shrub_03/ps_st.outputs:result>
+                    token inputs:wrapS = "repeat"
+                    token inputs:wrapT = "repeat"
+                    float outputs:r
+                }
+            }
+        }
+    }
+}
+

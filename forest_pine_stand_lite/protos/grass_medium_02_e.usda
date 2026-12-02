@@ -1,0 +1,60 @@
+#usda 1.0
+(
+    defaultPrim = "grass_medium_02_e"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "grass_medium_02_e" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["grass"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/grass_medium_02/grass_medium_02_2k.usdc@</root>
+    )
+    {
+        double3 xformOp:translate = (-1.077280804514885, 0.04122132062911987, 0.0034316747914999723)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "grass_medium_02_d" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_02_a" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_02_b" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_02_c" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "grass_medium_02"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Principled_BSDF"
+                {
+                    float inputs:opacityThreshold = 0.5
+                }
+            }
+        }
+    }
+}
+

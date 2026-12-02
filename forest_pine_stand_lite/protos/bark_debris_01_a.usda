@@ -1,0 +1,61 @@
+#usda 1.0
+(
+    defaultPrim = "bark_debris_01_a"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "bark_debris_01_a" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["debris"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/bark_debris_01/bark_debris_01_2k.usdc@</bark_debris_01>
+    )
+    {
+        double3 xformOp:translate = (0.5134955644607544, -0.0011991634964942932, 0.0191220308188349)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "bark_debris_01_d_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "bark_debris_01_c_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "bark_debris_01_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "bark_debris_01"
+            {
+                token outputs:mtlx:surface.connect = None
+            }
+        }
+    }
+
+    def Cube "collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token purpose = "guide"
+        double size = 1
+        float xformOp:rotateZ = -80.28043
+        float3 xformOp:scale = (0.4202864, 0.16252798, 0.03)
+        double3 xformOp:translate = (0.01887648240039716, 0.0028105174614011675, 0.015)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+    }
+}
+

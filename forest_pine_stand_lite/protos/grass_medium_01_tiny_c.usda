@@ -1,0 +1,132 @@
+#usda 1.0
+(
+    defaultPrim = "grass_medium_01_tiny_c"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "grass_medium_01_tiny_c" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["grass"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/grass_medium_01/grass_medium_01_2k.usdc@</root>
+    )
+    {
+        double3 xformOp:translate = (-2.405984118115157, 0.013840820465702564, 0.0015277046477422118)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "grass_medium_01_tiny_f_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_tiny_e_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_tiny_d_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_tiny_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_tiny_a_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_large_c_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_large_a_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_mid_a_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_mid_c_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_small_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_tall_c_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_tall_a_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_tall_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_small_a_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_large_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "grass_medium_01_mid_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "grass_medium_01"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Principled_BSDF"
+                {
+                    float inputs:opacityThreshold = 0.5
+                }
+            }
+        }
+    }
+}
+
