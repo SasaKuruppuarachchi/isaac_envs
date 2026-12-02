@@ -1,0 +1,54 @@
+#usda 1.0
+(
+    defaultPrim = "fern_02_b"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "fern_02_b" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["fern"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/fern_02/fern_02_2k.usdc@</fern_02>
+    )
+    {
+        double3 xformOp:translate = (0.03326934576034546, 0.02496980130672455, 0.030510280281305313)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "fern_02_a" (
+            active = false
+        )
+        {
+        }
+
+        over "fern_02_c" (
+            active = false
+        )
+        {
+        }
+
+        over "fern_02_d" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "fern_02"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Principled_BSDF"
+                {
+                    float inputs:opacityThreshold = 0.5
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,41 @@
+#usda 1.0
+(
+    defaultPrim = "tree_stump_01"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tree_stump_01" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["stump"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/tree_stump_01/tree_stump_01_2k.usdc@</tree_stump_01>
+    )
+    {
+        double3 xformOp:translate = (0.03673987090587616, 0.14783941209316254, 0.1929784119129181)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "_materials"
+        {
+            over "tree_stump_01"
+            {
+                token outputs:mtlx:surface.connect = None
+            }
+        }
+
+        over "tree_stump_01"
+        {
+            over "tt_01_rep_001" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "convexHull"
+            }
+        }
+    }
+}
+

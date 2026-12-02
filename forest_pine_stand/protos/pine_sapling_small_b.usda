@@ -1,0 +1,63 @@
+#usda 1.0
+(
+    defaultPrim = "pine_sapling_small_b"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "pine_sapling_small_b" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["sapling"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/pine_sapling_small/pine_sapling_small_2k.usdc@</pine_sapling_small>
+    )
+    {
+        double3 xformOp:translate = (-0.9991359263658524, 0.03380037844181061, -0.0009154988802038133)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "pine_sapling_small_c" (
+            active = false
+        )
+        {
+        }
+
+        over "pine_sapling_small_a" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "pine_sapling_small_bark"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_001"
+                {
+                    asset inputs:file = @../textures/pine_sapling_small_bark_diff_2k_8bit.png@
+                }
+            }
+
+            over "pine_sapling_small_twig"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_001"
+                {
+                    asset inputs:file = @../textures/pine_sapling_small_twig_diff_2k_8bit.png@
+                }
+
+                over "Principled_BSDF"
+                {
+                    float inputs:opacityThreshold = 0.5
+                }
+            }
+        }
+    }
+}
+

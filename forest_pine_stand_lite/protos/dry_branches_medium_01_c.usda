@@ -1,0 +1,56 @@
+#usda 1.0
+(
+    defaultPrim = "dry_branches_medium_01_c"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "dry_branches_medium_01_c" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["debris"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/dry_branches_medium_01/dry_branches_medium_01_2k.usdc@</dry_branches_medium_01>
+    )
+    {
+        double3 xformOp:translate = (-0.44676399789750576, -0.06704844906926155, 0.004619866609573364)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "dry_branches_medium_01_b" (
+            active = false
+        )
+        {
+        }
+
+        over "dry_branches_medium_01_a" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "dry_branches_medium_01"
+            {
+                token outputs:mtlx:surface.connect = None
+            }
+        }
+    }
+
+    def Capsule "collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token axis = "X"
+        double height = 0.7116902311544522
+        uniform token purpose = "guide"
+        double radius = 0.033932014049465414
+        quatd xformOp:orient = (0.7124253329826195, 0, 0.028659405049217875, -0.701162451523774)
+        double3 xformOp:translate = (0.003099416544169558, 0.0014013933660061498, 0.05467495488964294)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+}
+

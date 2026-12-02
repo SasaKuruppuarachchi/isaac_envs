@@ -1,0 +1,133 @@
+#usda 1.0
+(
+    defaultPrim = "fir_tree_01_c"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "fir_tree_01_c" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["tree"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/fir_tree_01/fir_tree_01_1k.usdc@</root>
+    )
+    {
+        double3 xformOp:translate = (-12.043633162975311, -0.013021238148212433, 0.09382282942533493)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "fir_tree_01_a_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "fir_tree_01_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "fir_tree_01_bark"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_001"
+                {
+                    asset inputs:file = @../textures/fir_tree_01_bark_diff_1k_8bit.png@
+                }
+
+                over "uvmap"
+                {
+                    string inputs:varname = "UVMap"
+                }
+            }
+
+            over "fir_tree_01_twig"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture"
+                {
+                    asset inputs:file = @../textures/fir_tree_01_twig_diff_1k_8bit.png@
+                }
+
+                over "Principled_BSDF"
+                {
+                    float inputs:opacityThreshold = 0.5
+                }
+
+                over "uvmap"
+                {
+                    string inputs:varname = "UVMap"
+                }
+            }
+
+            over "fir_tree_01_dead_branches"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_001"
+                {
+                    asset inputs:file = @../textures/fir_tree_01_bark_diff_1k_8bit.png@
+                }
+
+                over "uvmap"
+                {
+                    string inputs:varname = "UVMap"
+                }
+            }
+
+            over "fir_tree_01_trunk_c"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_004"
+                {
+                    asset inputs:file = @../textures/fir_tree_01_bark_diff_1k_8bit.png@
+                }
+
+                over "uvmap"
+                {
+                    string inputs:varname = "UVMap"
+                }
+            }
+
+            over "fir_tree_01_trunk_a"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_004"
+                {
+                    asset inputs:file = @../textures/fir_tree_01_bark_diff_1k_8bit.png@
+                }
+
+                over "uvmap"
+                {
+                    string inputs:varname = "UVMap"
+                }
+            }
+
+            over "fir_tree_01_trunk_b"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_004"
+                {
+                    asset inputs:file = @../textures/fir_tree_01_bark_diff_1k_8bit.png@
+                }
+
+                over "uvmap"
+                {
+                    string inputs:varname = "UVMap"
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,105 @@
+#usda 1.0
+(
+    defaultPrim = "pine_tree_01_c"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "pine_tree_01_c" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["tree"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/pine_tree_01/pine_tree_01_1k.usdc@</root>
+    )
+    {
+        double3 xformOp:translate = (-8.04575890302658, -0.01033543050289154, 0.09382282942533493)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "pine_tree_01_a_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "pine_tree_01_b_LOD0" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "pine_tree_01_bark"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_001"
+                {
+                    asset inputs:file = @../textures/pine_tree_01_bark_diff_1k_8bit.png@
+                }
+            }
+
+            over "pine_tree_01_trunk_c"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_004"
+                {
+                    asset inputs:file = @../textures/pine_tree_01_bark_diff_1k_8bit.png@
+                }
+            }
+
+            over "pine_tree_01_twig"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_001"
+                {
+                    asset inputs:file = @../textures/pine_tree_01_twig_diff_green.png@
+                    float outputs:a
+                }
+
+                over "Principled_BSDF"
+                {
+                    float inputs:opacity.connect = </pine_tree_01_c/geo/_materials/pine_tree_01_twig/Image_Texture_001.outputs:a>
+                    float inputs:opacityThreshold = 0.5
+                }
+            }
+
+            over "pine_tree_01_dead_branches"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture_001"
+                {
+                    asset inputs:file = @../textures/pine_tree_01_bark_diff_1k_8bit.png@
+                }
+            }
+
+            over "pine_tree_01_trunk_a"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture"
+                {
+                    asset inputs:file = @../textures/pine_tree_01_trunk_a_diff_1k_8bit.png@
+                }
+            }
+
+            over "pine_tree_01_trunk_b"
+            {
+                token outputs:mtlx:surface.connect = None
+
+                over "Image_Texture"
+                {
+                    asset inputs:file = @../textures/pine_tree_01_trunk_b_diff_1k_8bit.png@
+                }
+            }
+        }
+    }
+}
+

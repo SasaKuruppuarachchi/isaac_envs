@@ -1,0 +1,71 @@
+#usda 1.0
+(
+    defaultPrim = "rock_moss_set_01_rock02"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "rock_moss_set_01_rock02" (
+    prepend apiSchemas = ["SemanticsLabelsAPI:class"]
+    kind = "component"
+)
+{
+    token[] semantics:labels:class = ["rock"]
+
+    def Xform "geo" (
+        prepend references = @../../polyhaven_cc0/rock_moss_set_01/rock_moss_set_01_2k.usdc@</rock_moss_set_01>
+    )
+    {
+        double3 xformOp:translate = (-0.054635465145111084, -2.1353355050086975, 0.4656194746494293)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "rock_moss_set_01_rock01" (
+            active = false
+        )
+        {
+        }
+
+        over "rock_moss_set_01_rock04" (
+            active = false
+        )
+        {
+        }
+
+        over "rock_moss_set_01_rock03" (
+            active = false
+        )
+        {
+        }
+
+        over "rock_moss_set_01_rock06" (
+            active = false
+        )
+        {
+        }
+
+        over "rock_moss_set_01_rock05" (
+            active = false
+        )
+        {
+        }
+
+        over "_materials"
+        {
+            over "rock_moss_set_01"
+            {
+                token outputs:mtlx:surface.connect = None
+            }
+        }
+
+        over "rock_moss_set_01_rock02"
+        {
+            over "modelShape_002" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "convexHull"
+            }
+        }
+    }
+}
+
